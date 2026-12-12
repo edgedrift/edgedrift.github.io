@@ -1,0 +1,153 @@
+---
+// Illustrative samples only. All stages share a 0–400 ms scale.
+const phases = [
+  {
+    id: 'baseline', name: 'Baseline',
+    samples: [99,102,94,103,96,104,102,99,108,101,92,99,99,110,102,99,93,96,99,116,100,96,104,111,98,101,92,100,95,102,98,99,103,102,98,104,98,103,97,100,102],
+    note: 'Responses stay close to 100 ms. This is normal for this node.',
+  },
+  {
+    id: 'degradation', name: 'Degradation',
+    samples: [96,104,102,99,108,102,94,105,97,106,104,109,103,118,113,121,149,135,152,150,165,192,171,199,208,233,225,241,234,262,269,265,294,282,293,307,295,315,314,319,328],
+    note: 'The service still reports success, but responses now take over three times as long.',
+  },
+  {
+    id: 'recovery', name: 'Recovery',
+    samples: [298,293,321,304,314,311,293,312,305,328,316,318,310,333,321,317,320,311,328,320,292,219,159,145,132,140,118,129,116,112,107,117,104,112,101,105,98,104,101,110,106],
+    note: 'After the probe switches endpoints, response times settle near the original baseline.',
+  }
+];
+const graph = phases.map((phase,i) => {
+  const points = phase.samples.map((v,j) => [j*12,200-v/2]);
+  const path = 'M' + points.map(p => p.join(',')).join(' L');
+  const value = phase.samples[phase.samples.length - 1];
+  return {...phase, path, value, y:200-value/2, selected:i === 1};
+});
+---
+<section class="scope" id="demo" aria-label="HTTP latency demo">
+  <div class="instrument">
+    <div class="cap">
+      <h2 id="latency-label">HTTP latency</h2>
+      <span class="mono simulation">
+        <svg width="17" height="16" viewBox="0 0 17 16" fill="none" aria-hidden="true"><path d="M1 8h4l2-6 3 12 2-6h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Simulation
+      </span>
+    </div>
+    <div id="latency" aria-live="polite" aria-atomic="true">
+      {graph.map(g => (
+        <div data-reading={g.id} hidden={!g.selected}>
+          <div class="readout">
+            <div><span class="sr">{g.name}: </span><strong>{g.value}</strong> <span class="unit">ms</span></div>
+            <span class="status mono">HTTP 200 OK</span>
+          </div>
+          <p class="explanation">{g.note}<span class="sr"> Simulated HTTP latency over 60 seconds. Final response: {g.value} milliseconds.</span></p>
+        </div>
+      ))}
+    </div>
+    <div class="plot" aria-hidden="true">
+      {[400,300,200,100,0].map((value,i) => (
+        <div class:list={['tick',{ref:value===100}]} style={'top:'+i*25+'%'}><span>{value}</span></div>
+      ))}
+      {graph.map(g => (
+        <div class="series" data-series={g.id} hidden={!g.selected}>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id={'area-'+g.id} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="currentColor" stop-opacity=".30"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity=".015"/>
+              </linearGradient>
+              <linearGradient id={'trace-'+g.id}>
+                <stop offset="0" stop-color={g.id==='recovery'?'#FFB347':'#28D9ED'}/>
+                <stop offset={g.id==='recovery'?'.45':'.26'} stop-color={g.id==='recovery'?'#FFB347':'#28D9ED'}/>
+                <stop offset=".61" stop-color="currentColor"/>
+              </linearGradient>
+            </defs>
+            <path d={g.path+' V200 H0Z'} fill={'url(#area-'+g.id+')'}/>
+            <path d={g.path} stroke={'url(#trace-'+g.id+')'} fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="spot" style={'top:'+g.y/2+'%'}></span>
+        </div>
+      ))}
+      <div class="time"><span>0 s</span><span>15 s</span><span>30 s</span><span>45 s</span><span>60 s</span></div>
+    </div>
+    <fieldset hidden id="modes">
+      <legend class="sr">Select a simulated response pattern</legend>
+      {graph.map(g => (
+        <label>
+          <input type="radio" name="phase" id={g.id} checked={g.selected} value={g.id} aria-controls="latency" />
+          <span>{g.name}</span>
+        </label>
+      ))}
+    </fieldset>
+    <noscript>
+      <dl>
+        {graph.map(g => <><dt>{g.name} · {g.value} ms</dt><dd>{g.note}</dd></>)}
+      </dl>
+    </noscript>
+  </div>
+</section>
+<script>
+  const modes = document.querySelector<HTMLFieldSetElement>('#modes')!;
+  const phases = Array.from(modes.querySelectorAll('input'));
+  const readings = document.querySelectorAll<HTMLElement>('[data-reading], [data-series]');
+  function displaySelected() {
+    const id = phases.find(radio => radio.checked)?.id ?? 'degradation';
+    readings.forEach((element) => {
+      element.hidden = (element.dataset.reading || element.dataset.series) !== id;
+    });
+  }
+  modes.addEventListener('change', displaySelected);
+  modes.hidden = false;
+  displaySelected();
+  document.querySelector<HTMLAnchorElement>('a[href="#demo"]')?.addEventListener('click', () => {
+    phases.find(radio => radio.checked)?.focus({ preventScroll: true });
+  });
+</script>
+<style>
+.scope{min-width:0;scroll-margin:24px}
+.instrument{
+  --gutter:clamp(1.1rem,2.55vw,2.5rem);
+  padding:var(--gutter); position:relative; background:linear-gradient(138deg,#0e253b 0%,#0a1c30 72%);
+  border:1px solid #2a4c67; border-radius:18px;box-shadow:0 32px 90px -25px #0007,inset 0 1px 1px #ffffff09
+}
+.cap,.simulation,.readout,.status{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
+.cap h2{font-size:1.1rem;font-weight:650;letter-spacing:-.02em;line-height:1.5}
+.simulation{color:#bdd2e3;font-size:.72rem}
+.simulation svg{color:var(--cyan)}
+.readout{margin:.5rem 0 0; align-items:baseline}
+strong{font:600 clamp(2.6rem,4.3vw,4.25rem)/1.1 var(--sans);letter-spacing:-.055em}
+.unit{margin-left:.15em;font:500 1.35rem var(--code);color:#abc1d7}
+.status{letter-spacing:.04em;font-size:.73rem;color:var(--cyan)}
+.status::before{content:"";display:block;width:.44rem;height:.44rem;border-radius:50%;background:currentColor}
+#latency{display:grid}
+[data-reading]{grid-area:1/1}
+[data-reading][hidden]{display:block;visibility:hidden}
+.explanation{font-size:1rem;line-height:1.55;margin-top:.6rem;max-width:50ch;color:#bccfe1}
+.plot{position:relative;margin:2rem .45rem 3.3rem 2.4rem;height:clamp(135px,13vw,190px);background:repeating-linear-gradient(to right,#83b7dc20 0 1px,transparent 1px 25%);border-right:1px solid #83b7dc20;font:500 .688rem var(--code);color:#9db6cb}
+.tick,.series,.time{position:absolute;left:0;right:0}
+.tick{height:1px;background:#83b7dc26}
+.ref{background:repeating-linear-gradient(to right,#6be9f378 0 4px,transparent 4px 9px)}
+.tick span{position:absolute;right:calc(100% + .7rem);transform:translateY(-50%)}
+.series{inset:0;color:var(--cyan)}
+.series[data-series=degradation]{color:var(--amber)}
+.series svg{height:100%;width:100%;overflow:visible}
+.spot{position:absolute;right:0;translate:50% -50%;width:11px;height:11px;border-radius:50%;background:currentColor;box-shadow:0 0 0 6px #28d9ed27,0 0 20px #28d9ed70}
+[data-series=degradation] .spot{box-shadow:0 0 0 6px #ffb34726,0 0 20px #ffb34766}
+.time{display:flex;justify-content:space-between;top:calc(100% + .72rem)}
+.time span:not(:first-child,:last-child){position:absolute;transform:translateX(-50%)}
+.time span:nth-child(2){left:25%}.time span:nth-child(3){left:50%}.time span:nth-child(4){left:75%}
+fieldset{margin:0;border:1px solid #284660;min-inline-size:0;padding:4px;background:#061524;border-radius:10px}
+fieldset:not([hidden]){display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:3px}
+label{position:relative;cursor:pointer}
+label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label span{display:grid;place-items:center;min-height:44px;line-height:1.2;font-weight:650;font-size:clamp(.84rem,1.07vw,1rem);color:#c2d3e2;border-radius:6px;border:1px solid transparent}
+label:hover span{background:#152c42}
+label input:checked + span{background:#0e3647;color:var(--cyan);border-color:#21849a}
+label #degradation:checked + span{background:#352b22;color:var(--amber);border-color:#9c6b33}
+label input:focus-visible + span{outline:2px solid var(--frost);outline-offset:1px}
+dt{color:var(--cyan);margin-top:1rem}dd{margin:0;font-size:.92rem}
+@media(prefers-reduced-motion:no-preference){.series:not([hidden]){animation:draw .28s ease-out}@keyframes draw{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -10% -10% 0)}}}
+@media(max-width:520px){.instrument{border-radius:13px}.cap h2{font-size:1rem}.simulation,.status{font-size:.65rem}.explanation{font-size:.9rem}.plot{margin-left:2rem}.unit{font-size:1rem}label span{font-size:.77rem}}
+@media(max-width:365px){.instrument{--gutter:.75rem}label span{font-size:.68rem}.simulation,.status{font-size:.62rem}.cap h2{font-size:.89rem}}
+@media(forced-colors:active){label input:checked + span{border:3px solid Highlight}label input:focus-visible + span{outline-color:CanvasText}.spot{background:Highlight}.series svg{forced-color-adjust:none}}
+</style>

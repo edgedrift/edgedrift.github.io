@@ -1,3 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="EdgeDrift">
-<rect width="16" height="16" rx="3" fill="#081626"/><path fill="#28D9ED" d="M2 6H8L11 3H13V5H12L9 8H2ZM2 9H14V11H2ZM2 12H14V14H2Z"/><circle fill="#FFB347" cx="12.5" cy="4" r="1.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#081626"/>
+  <rect x="1" y="1" width="62" height="62" rx="11" fill="none" stroke="#233A4F" stroke-width="1.5"/>
+  <g transform="translate(6.4, 6.4) scale(0.8)">
+  <defs>
+    <linearGradient id="edFav" x1="8" y1="26" x2="53" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28D9ED"/>
+      <stop offset="58%" stop-color="#28D9ED"/>
+      <stop offset="100%" stop-color="#FFB347"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="8" y1="48" x2="54" y2="48" stroke="#28D9ED"/>
+    <line x1="8" y1="37" x2="54" y2="37" stroke="#28D9ED"/>
+    <path d="M 8 26 L 26 26 C 35 26 42 21 53 14" stroke="url(#edFav)"/>
+  </g>
+  <circle cx="53" cy="14" r="8" fill="#FFB347" opacity="0.22"/>
+  <circle cx="53" cy="14" r="4.6" fill="#FFB347"/>
+  </g>
 </svg>

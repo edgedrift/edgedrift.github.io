@@ -99,25 +99,27 @@ const graph = phases.map((phase,i) => {
   modes.addEventListener('change', displaySelected);
   modes.hidden = false;
   displaySelected();
-  document.querySelector<HTMLAnchorElement>('a[href="#demo"]')?.addEventListener('click', () => {
-    phases.find(radio => radio.checked)?.focus({ preventScroll: true });
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#demo"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      requestAnimationFrame(() => phases.find(radio => radio.checked)?.focus({ preventScroll: true }));
+    });
   });
 </script>
 <style>
 .scope{min-width:0;scroll-margin:24px}
 .instrument{
   --gutter:clamp(1.1rem,2.55vw,2.5rem);
-  padding:var(--gutter); position:relative; background:linear-gradient(138deg,#0e253b 0%,#0a1c30 72%);
-  border:1px solid #2a4c67; border-radius:18px;box-shadow:0 32px 90px -25px #0007,inset 0 1px 1px #ffffff09
+  padding:var(--gutter); position:relative; background:var(--ed-surface);
+  border:1px solid var(--rule); border-radius:6px
 }
 .cap,.simulation,.readout,.status{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
 .cap h2{font-size:1.1rem;font-weight:650;letter-spacing:-.02em;line-height:1.5}
 .simulation{color:#bdd2e3;font-size:.72rem}
-.simulation svg{color:var(--cyan)}
+.simulation svg{color:var(--muted)}
 .readout{margin:.5rem 0 0; align-items:baseline}
-strong{font:600 clamp(2.6rem,4.3vw,4.25rem)/1.1 var(--sans);letter-spacing:-.055em}
+strong{font:600 clamp(2.6rem,4.3vw,4.25rem)/1.1 var(--code);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
 .unit{margin-left:.15em;font:500 1.35rem var(--code);color:#abc1d7}
-.status{letter-spacing:.04em;font-size:.73rem;color:var(--cyan)}
+.status{padding:.34rem .62rem;border:1px solid var(--rule);border-radius:999px;background:var(--ed-panel);letter-spacing:.04em;font-size:.73rem;color:var(--cyan)}
 .status::before{content:"";display:block;width:.44rem;height:.44rem;border-radius:50%;background:currentColor}
 #latency{display:grid}
 [data-reading]{grid-area:1/1}
@@ -136,18 +138,18 @@ strong{font:600 clamp(2.6rem,4.3vw,4.25rem)/1.1 var(--sans);letter-spacing:-.055
 .time{display:flex;justify-content:space-between;top:calc(100% + .72rem)}
 .time span:not(:first-child,:last-child){position:absolute;transform:translateX(-50%)}
 .time span:nth-child(2){left:25%}.time span:nth-child(3){left:50%}.time span:nth-child(4){left:75%}
-fieldset{margin:0;border:1px solid #284660;min-inline-size:0;padding:4px;background:#061524;border-radius:10px}
+fieldset{margin:0;border:1px solid var(--rule);min-inline-size:0;padding:4px;background:var(--navy);border-radius:6px}
 fieldset:not([hidden]){display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:3px}
 label{position:relative;cursor:pointer}
 label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-label span{display:grid;place-items:center;min-height:44px;line-height:1.2;font-weight:650;font-size:clamp(.84rem,1.07vw,1rem);color:#c2d3e2;border-radius:6px;border:1px solid transparent}
-label:hover span{background:#152c42}
+label span{display:grid;place-items:center;min-height:44px;line-height:1.2;font-family:var(--code);font-weight:550;font-size:clamp(.84rem,1.07vw,1rem);color:#c2d3e2;border-radius:6px;border:1px solid transparent}
+label:hover span{background:var(--ed-panel)}
 label input:checked + span{background:#0e3647;color:var(--cyan);border-color:#21849a}
 label #degradation:checked + span{background:#352b22;color:var(--amber);border-color:#9c6b33}
 label input:focus-visible + span{outline:2px solid var(--frost);outline-offset:1px}
 dt{color:var(--cyan);margin-top:1rem}dd{margin:0;font-size:.92rem}
 @media(prefers-reduced-motion:no-preference){.series:not([hidden]){animation:draw .28s ease-out}@keyframes draw{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -10% -10% 0)}}}
-@media(max-width:520px){.instrument{border-radius:13px}.cap h2{font-size:1rem}.simulation,.status{font-size:.65rem}.explanation{font-size:.9rem}.plot{margin-left:2rem}.unit{font-size:1rem}label span{font-size:.77rem}}
+@media(max-width:520px){.cap h2{font-size:1rem}.simulation,.status{font-size:.65rem}.explanation{font-size:.9rem}.plot{margin-left:2rem}.unit{font-size:1rem}label span{font-size:.77rem}}
 @media(max-width:365px){.instrument{--gutter:.75rem}label span{font-size:.68rem}.simulation,.status{font-size:.62rem}.cap h2{font-size:.89rem}}
 @media(forced-colors:active){label input:checked + span{border:3px solid Highlight}label input:focus-visible + span{outline-color:CanvasText}.spot{background:Highlight}.series svg{forced-color-adjust:none}}
 </style>

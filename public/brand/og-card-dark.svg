@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#081626"/>
+  <g stroke="#162A3E" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="1120" y1="0" x2="1120" y2="630"/>
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="530" x2="1200" y2="530"/>
+  </g>
+  <g transform="translate(110, 32) scale(0.7)">
+  <defs>
+    <linearGradient id="edOgSmall" x1="8" y1="26" x2="53" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28D9ED"/>
+      <stop offset="58%" stop-color="#28D9ED"/>
+      <stop offset="100%" stop-color="#FFB347"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="8" y1="48" x2="54" y2="48" stroke="#28D9ED"/>
+    <line x1="8" y1="37" x2="54" y2="37" stroke="#28D9ED"/>
+    <path d="M 8 26 L 26 26 C 35 26 42 21 53 14" stroke="url(#edOgSmall)"/>
+  </g>
+  <circle cx="53" cy="14" r="8" fill="#FFB347" opacity="0.22"/>
+  <circle cx="53" cy="14" r="4.6" fill="#FFB347"/>
+  </g>
+  <text x="165" y="64" font-family="'Geist', 'Inter', sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em">
+    <tspan fill="#F2F7FB">Edge</tspan><tspan fill="#28D9ED">Drift</tspan>
+  </text>
+  <text x="750" y="62" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="0.14em" fill="#FFB347">STATUS: GRAY-FAILURE SENSING</text>
+  <text x="110" y="235" font-family="'Geist', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-0.03em" fill="#F2F7FB">When healthy</text>
+  <text x="110" y="308" font-family="'Geist', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-0.03em" fill="#F2F7FB">isn&#39;t healthy.</text>
+  <text x="110" y="375" font-family="'Geist', 'Inter', sans-serif" font-size="23" fill="#B4C9DB">Per-node Isolation Forest + EMA probing</text>
+  <text x="110" y="408" font-family="'Geist', 'Inter', sans-serif" font-size="23" fill="#B4C9DB">for silent latency &amp; packet-loss drift.</text>
+  <!-- Precision Terminal Radar Ring Visual -->
+  <g transform="translate(920, 315)">
+    <circle r="150" fill="none" stroke="#233A4F" stroke-width="1"/>
+    <circle r="102" fill="none" stroke="#233A4F" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle r="54" fill="none" stroke="#233A4F" stroke-width="1"/>
+    <line x1="-165" y1="0" x2="165" y2="0" stroke="#162A3E" stroke-width="1"/>
+    <line x1="0" y1="-165" x2="0" y2="165" stroke="#162A3E" stroke-width="1"/>
+    <line x1="0" y1="0" x2="104" y2="-72" stroke="#FFB347" stroke-width="2"/>
+    <line x1="0" y1="0" x2="-96" y2="-52" stroke="#28D9ED" stroke-width="1.5" opacity="0.7"/>
+    <line x1="0" y1="0" x2="-80" y2="88" stroke="#28D9ED" stroke-width="1.5" opacity="0.7"/>
+    <line x1="0" y1="0" x2="90" y2="74" stroke="#28D9ED" stroke-width="1.5" opacity="0.7"/>
+    <circle cx="0" cy="0" r="6" fill="#28D9ED"/>
+    <circle cx="-96" cy="-52" r="5" fill="#28D9ED"/>
+    <circle cx="-80" cy="88" r="5" fill="#28D9ED"/>
+    <circle cx="90" cy="74" r="5" fill="#28D9ED"/>
+    <circle cx="104" cy="-72" r="14" fill="#FFB347" opacity="0.22"/>
+    <circle cx="104" cy="-72" r="6.5" fill="#FFB347"/>
+    <text x="116" y="-82" font-family="'Geist Mono', monospace" font-size="13" fill="#FFB347">DRIFT +328ms</text>
+  </g>
+  <text x="110" y="582" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="0.08em" fill="#B4C9DB">40s DETECTION  ·  148s FAILOVER  ·  158s RECOVERY  ·  BUILT BY HYYERCODE LABS</text>
+</svg>

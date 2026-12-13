@@ -1,10 +1,14 @@
 ---
 import Demo from '../components/Demo.astro';
+import brandLockup from '../../public/brand/logo-dark.svg?raw';
 import '../style.css';
 const base = import.meta.env.BASE_URL;
 const canonical = new URL("/", Astro.site);
 const social = new URL("/social.png", canonical);
 const parent = import.meta.env.PUBLIC_HYYERCODE_URL || 'https://hyyercode.com/';
+// Inline the supplied lockup so the SVG wordmark can use the self-hosted Geist.
+const lockupContent = brandLockup.slice(brandLockup.indexOf('>') + 1, brandLockup.lastIndexOf('</svg>'));
+const renderLockup = (placement: string) => lockupContent.replaceAll('edHorizDark', `edHorizDark-${placement}`);
 const title = 'EdgeDrift | Gray failure detection at the edge';
 const description = 'Explore how EdgeDrift spots degraded service on responsive nodes with lightweight probes, per-node anomaly detection and endpoint changes.';
 const measurements = [
@@ -12,16 +16,6 @@ const measurements = [
   ['148','Failover acknowledged','Every probe confirmed the switch to the alternate endpoint.'],
   ['158','Lower latency','HTTP latency had fallen from 314 ms to 109 ms.'],
 ];
-// Static contour lines under the hero. No external imagery or animation.
-const contours = Array.from({length:36},(_,i) => {
-  const points = Array.from({length:181},(_,j) => {
-    const x=j*8;
-    const rise=(mid:number,spread:number) => Math.exp(-(((x-mid)/spread)**2));
-    const y=194+i*2.75-74*rise(210-4*i,190)-148*rise(765+11*i,248)-132*rise(1480+4*i,210)+22*Math.sin(x/86+i*.08);
-    return x+','+y.toFixed(1);
-  });
-  return 'M'+points.join(' ');
-});
 ---
 <!doctype html>
 <html lang="en">
@@ -44,17 +38,18 @@ const contours = Array.from({length:36},(_,i) => {
   <link rel="icon" href={base+'favicon.ico'} sizes="any" />
   <link rel="icon" href={base+'favicon.svg'} type="image/svg+xml" />
   <link rel="apple-touch-icon" href={base+'apple-touch-icon.png'} />
-  <link rel="preload" href={base+'fonts/manrope.woff2'} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={base+'fonts/geist.woff2'} as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="preload" href={base+'fonts/geist-mono.woff2'} as="font" type="font/woff2" crossorigin="anonymous" />
-  <style is:inline set:html={'@font-face{font-family:Manrope;src:url("'+base+'fonts/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:"Geist Mono";src:url("'+base+'fonts/geist-mono.woff2") format("woff2");font-weight:500;font-display:swap}'}></style>
+  <style is:inline set:html={'@font-face{font-family:Geist;src:url("'+base+'fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Geist Mono";src:url("'+base+'fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}'}></style>
 </head>
 <body id="top">
   <svg style="display:none" aria-hidden="true"><symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="frame topbar">
-      <a href="#top" aria-label="EdgeDrift home"><img width="190" height="32" src={base+'brand/logo-dark.svg'} alt="EdgeDrift" /></a>
+      <a href="#top" aria-label="EdgeDrift home"><svg class="lockup" width="190" height="43" viewBox="0 0 280 64" aria-hidden="true" set:html={renderLockup("header")} /></a>
       <nav id="nav" aria-label="Main">
+        <a class="overview" href="#demo">Overview</a>
         <a href="#how">How it works</a>
         <a href="#research">Research</a>
         <a href="#roadmap">Roadmap</a>
@@ -64,21 +59,28 @@ const contours = Array.from({length:36},(_,i) => {
   </header>
   <main id="main">
     <div class="splash">
-      <svg class="contours" aria-hidden="true" viewBox="0 0 1440 296" preserveAspectRatio="none" fill="none">
-        <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#28D9ED" stop-opacity=".40"/><stop offset="1" stop-color="#28D9ED" stop-opacity=".03"/></linearGradient></defs>
-        <g stroke="url(#fade)" stroke-width=".85">{contours.map(d=><path d={d}/>)}</g>
-      </svg>
       <div class="frame hero">
         <div class="intro">
-          <div class="mono stage"><i aria-hidden="true"></i>In development</div>
-          <h1>When healthy <br /><span>isn’t healthy<span class="dot">.</span></span></h1>
+          <div class="mono stage">In development <span class="stage-separator" aria-hidden="true">/</span> Edge gray-failure detection</div>
+          <h1>When healthy isn’t healthy.</h1>
           <p>A service can still respond while latency and packet loss climb. EdgeDrift detects these gray failures by learning what’s normal for each node.</p>
           <div class="actions">
             <a class="cta" href="#demo">Try the demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a href="#research">See the results <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <Demo/>
+        <div class="terminal">
+          <aside class="snapshot" aria-labelledby="snapshot-title">
+            <h2 class="mono" id="snapshot-title">Experiment 5 <span>·</span> 6 nodes</h2>
+            <ol>
+              {measurements.map(([time, heading]) => (
+                <li><div class="seconds">{time} <span>s</span></div><p class="mono">{heading}</p></li>
+              ))}
+            </ol>
+            <a class="mono snapshot-link" href="#research">Read the test results <span aria-hidden="true">↓</span></a>
+          </aside>
+          <Demo/>
+        </div>
       </div>
     </div>
     <section class="frame block" id="how" aria-labelledby="method-title">
@@ -87,7 +89,10 @@ const contours = Array.from({length:36},(_,i) => {
       <ol class="steps">
         <li>
           <svg viewBox="0 0 208 94" aria-hidden="true">
-            <g class="dim" stroke-dasharray="4 5"><path d="M35 47H179M35 47H88L118 17H179M35 47H88L118 77H179"/></g>
+            <g class="dim" stroke-dasharray="4 5">
+              <circle cx="103" cy="47" r="20"/><circle cx="103" cy="47" r="38"/>
+              <path d="M4 47H198M103 2V92M35 47H88L118 17H179M35 47H88L118 77H179"/>
+            </g>
             <g><rect x="1" y="30" width="34" height="34" rx="5"/><rect x="10" y="39" width="16" height="16" rx="2"/>
               <circle cx="185" cy="17" r="6"/><circle cx="185" cy="47" r="6"/><circle cx="185" cy="77" r="6"/>
               <path d="M13 26v-4m10 4v-4m-10 46v4m10-4v4"/><path d="M135 14l4 3-4 3m-17 24 4 3-4 3m33 24 4 3-4 3" stroke-width="3"/>
@@ -153,7 +158,7 @@ const contours = Array.from({length:36},(_,i) => {
   </main>
   <footer>
     <div class="frame foot">
-      <a href="#top" aria-label="EdgeDrift, back to top"><img src={base+'brand/logo-dark.svg'} width="158" height="27" alt="EdgeDrift" /></a>
+      <a href="#top" aria-label="EdgeDrift, back to top"><svg class="lockup" width="158" height="36" viewBox="0 0 280 64" aria-hidden="true" set:html={renderLockup("footer")} /></a>
       <a href={parent}>Built by HyyerCode Labs <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </footer>

@@ -1,0 +1,29 @@
+/* EdgeDrift — Precision Terminal Design Tokens */
+:root {
+  /* Core Dark Surfaces */
+  --ed-navy: #081626;
+  --ed-surface: #0D2034;
+  --ed-panel: #10263D;
+  --ed-rule: #233A4F;
+  --ed-grid: #162A3E;
+
+  /* Typography Ink */
+  --ed-frost: #F2F7FB;
+  --ed-muted: #B4C9DB;
+
+  /* Semantic Telemetry Accents */
+  --ed-cyan: #28D9ED;        /* Healthy / baseline / active control */
+  --ed-amber: #FFB347;       /* Gray-failure drift / warning / anomaly */
+  --ed-amber-dim: rgba(255, 179, 71, 0.16);
+  --ed-cyan-dim: rgba(40, 217, 237, 0.14);
+
+  /* Typography */
+  --ed-font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ed-font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout & Chrome */
+  --ed-max-width: 1200px;
+  --ed-border-width: 1px;
+  --ed-radius-panel: 6px;
+  --ed-radius-pill: 9999px;
+}

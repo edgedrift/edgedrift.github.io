@@ -7,7 +7,7 @@ on:
 permissions: {}
 env:
   ASTRO_TELEMETRY_DISABLED: '1'
-  SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://edgedrift.github.io/' }}
+  SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://edgedrift.io/' }}
   PUBLIC_HYYERCODE_URL: ${{ vars.PUBLIC_HYYERCODE_URL || 'https://hyyercode.github.io/' }}
 jobs:
   build:
